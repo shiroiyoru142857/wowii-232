@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'WOWII232.FiniteMetric.peripheral_triplet' depends on axioms: [propext, Quot.sound]
+'WOWII232.FiniteMetric.core_three_point' depends on axioms: [propext, Quot.sound]
+'WOWII232.FiniteMetric.component_refinement' depends on axioms: [propext, Quot.sound]
+'WOWII232.FiniteMetric.parity_refinement' depends on axioms: [propext, Quot.sound]
+'WOWII232.FiniteMetric.wowii232_of_certificate' depends on axioms: [propext, Quot.sound]
+'WOWII232.Example.minimum_total_size_two' depends on axioms: [propext]
+'WOWII232.Example.metric_values' depends on axioms: [propext, Quot.sound]
+'WOWII232.Example.sharp_example' depends on axioms: [propext, Quot.sound]

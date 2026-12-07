@@ -1,0 +1,150 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Requires Noto Serif CJK SC and Latin Modern.
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=23mm,vmargin=20mm,includeheadfoot]{geometry}
+\usepackage{fontspec}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\newfontfamily\latinfont{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.2pt
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,tikz}
+\definecolor{inkblue}{HTML}{264760}
+\usepackage[unicode,colorlinks=true,allcolors=inkblue,pdftitle={半径、周缘与全支配数：WOWII 第 232 题}]{hyperref}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\linespread{1.14}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newtheoremstyle{zhplain}{7pt}{7pt}{\normalfont}{}{\bfseries}{．}{0.42em}{}
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\gt}{\gamma_t}
+\newcommand{\gc}{\gamma_c}
+
+\begin{document}
+\begin{center}
+{\small\color{inkblue}\bfseries 图论研究札记}\par
+\vspace{4pt}
+{\LARGE\bfseries 半径、周缘与全支配数}\par
+\vspace{4pt}
+{\large WOWII 第 232 题的证明与取等构造}\par
+\vspace{6pt}
+\end{center}
+
+\begin{quote}\small
+\textbf{摘要．}
+本文证明 {\latinfont\emph{Written on the Wall II}} 第 232 题。先用连通支配集上的生成树控制半径与三个顶点的最小两两距离之和，再用全支配集的分量数控制连通支配数。所得不等式在全支配数为奇数时可再加强一单位；一个三臂树的无限族表明主界可取等。
+\end{quote}
+
+\section{题目与主要结果}
+
+设 $G=(V,E)$ 为至少有两个顶点的有限连通简单图。用 $d_G$ 表示最短路距离，顶点的偏心率为它到全图顶点的最大距离；最小偏心率为半径 $\rad(G)$，最大偏心率为直径 $\diam(G)$。令 $B$ 为偏心率等于直径的顶点集，即周缘，并记
+\[
+ e=\ecc(B)=\max_{v\in V}\ \min_{b\in B}d_G(v,b).
+\]
+当 $B=V$ 时此式给出 $e=0$。全支配集要求每个顶点都有邻点在集合中，包括集合内的顶点；其最小大小为 $\gt(G)$。连通支配集则只要求集合外的顶点有邻点在集合中，并且集合诱导连通子图；其最小大小为 $\gc(G)$。
+
+\begin{theorem}\label{thm:main}
+写 $t=\gt(G)$，则
+\begin{equation}\label{eq:main}
+ \rad(G)+e\ \le\ \gc(G)+2\ \le\ 2t-(t\bmod 2)\ \le\ 2t .
+\end{equation}
+特别地，$\gt(G)\ge\frac12\bigl(\rad(G)+e\bigr)$，即目录第 232 题 \cite{wow}。
+\end{theorem}
+
+\section{证明：由三个顶点到连通支配集}
+
+\textbf{树上的三点引理．}
+任取树 $T$ 的三个顶点，允许重复，记最小两两距离为 $\tau_T$。三点张成的子树由三条只在公共端点交会的臂组成；将臂长排序为 $a\le b\le c$，允许长度为零。最短的两点距离为 $\tau_T=a+b$。若子树之外有 $s$ 条边，则从公共端点去往树中任一点，在子树内至多走 $c$ 条边，在外至多走 $s$ 条边。故 $\rad(T)\le c+s$，从而
+\begin{equation}\label{eq:tree}
+ \rad(T)+\tau_T\le a+b+c+s=|E(T)|.
+\end{equation}
+
+\textbf{一般三点界．}
+对 $G$ 的任意三个顶点 $x_1,x_2,x_3$，令 $\tau=\min_{i<j}d_G(x_i,x_j)$。取最小连通支配集 $X$，令 $T$ 为 $G[X]$ 的一棵生成树。每个 $x_i$ 在 $X$ 中有一个距离不超过 $1$ 的代表 $x_i'$。由三角不等式，$d_T(x_i',x_j')\ge d_G(x_i',x_j')\ge \tau-2$，所以式 \eqref{eq:tree} 给出 $\rad(T)+\tau-2\le |X|-1$。另一方面，$T$ 的中心到 $G$ 中任一点的距离不超过 $\rad(T)+1$，因为 $X$ 是支配集。因此
+\begin{equation}\label{eq:triple}
+    \rad(G)+\tau\le \gc(G)+2.
+\end{equation}
+取 $x_1,x_2$ 为一对直径端点，两者均在 $B$；取 $x_3$ 使其到 $B$ 的距离为 $e$。此时三对距离均至少为 $e$，式 \eqref{eq:triple} 即推出式 \eqref{eq:main} 的第一个不等式。
+
+\textbf{把全支配集连起来．}
+取大小为 $t$ 的全支配集 $D$，设 $G[D]$ 有 $p$ 个连通分量。由于 $D$ 中每点也必须有邻点在 $D$ 内，故 $p\le\lfloor t/2\rfloor$。为每个 $D$ 外顶点任选一个在 $D$ 中的邻点，并分到该邻点所在的分量。将所得各块收缩，商图仍连通。商图生成树的每一条边由原图中一条跨块的边给出；接上其端点在各自块内通向 $D$ 的边（如有），便得到一条至多三边的路，只需至多两个 $D$ 外顶点。加入这些点即可连通 $D$，且不破坏支配性。故
+\[
+   \gc(G)+2\le t+2p\le t+2\lfloor t/2\rfloor=2t-(t\bmod 2).
+\]
+这就完成了证明。\hfill$\square$
+
+\section{取等图与奇数改进}
+
+\textbf{一个五顶点例．}
+在三角形的两个不同顶点各接一片叶子。两片叶子之间距离为 $3$，且它们是仅有的周缘点；半径与周缘偏心率均为 $2$。两个接叶的顶点既是连通支配集，也是全支配集。图中无通用顶点，且单点不能全支配，所以 $\gc(G)=\gt(G)=2$，式 \eqref{eq:main} 中各项皆为 $4$。
+
+\medskip
+\noindent\begin{minipage}[c]{.34\linewidth}
+\centering
+\begin{tikzpicture}[x=9mm,y=7mm,
+  v/.style={circle,draw=inkblue,line width=.7pt,minimum size=5.6pt,inner sep=0pt,fill=white},
+  s/.style={v,fill=inkblue},
+  every path/.style={line width=.7pt,draw=inkblue}]
+\draw (0,0)--(1.1,1.3)--(2.2,0)--cycle;
+\draw (0,0)--(-.95,-.45) (2.2,0)--(3.15,-.45);
+\node[v] at (1.1,1.3) {};
+\foreach \x/\y in {0/0,2.2/0} \node[s] at (\x,\y) {};
+\foreach \x/\y in {-.95/-.45,3.15/-.45} \node[v] at (\x,\y) {};
+\end{tikzpicture}
+\par\smallskip{\small （a）五顶点取等图}
+\end{minipage}\hfill
+\begin{minipage}[c]{.63\linewidth}
+\centering
+\begin{tikzpicture}[x=6.5mm,y=6mm,
+  v/.style={circle,draw=inkblue,line width=.7pt,minimum size=5.6pt,inner sep=0pt,fill=white},
+  s/.style={v,fill=inkblue},
+  every path/.style={line width=.7pt,draw=inkblue}]
+\draw (-5,0)--(5,0) (0,0)--(0,2);
+\foreach \x in {-5,-2,-1,1,2,5} \node[v] at (\x,0) {};
+\node[v] at (0,2) {};
+\foreach \x in {-4,-3,0,3,4} \node[s] at (\x,0) {};
+\node[s] at (0,1) {};
+\end{tikzpicture}
+\par\smallskip{\small （b）三臂树 $G_1$（臂长 $5,5,2$）}
+\end{minipage}
+\par\smallskip
+\begin{center}\small 图 1．实心点构成最小全支配集。\end{center}
+\medskip
+
+\textbf{一个无限族．}
+对任意整数 $m\ge1$，令 $G_m$ 为三条臂长 $4m+1,4m+1,2$ 的树，臂长按边数计算。分岔点为中心，$\rad(G_m)=4m+1$；两条长臂的末端是仅有的周缘点，短臂末端离周缘最远，故 $e=4m+3$。
+
+选分岔点和短臂的第一点，再从每条长臂选距分岔点为 $4j-1,4j$ 的两个顶点，其中 $1\le j\le m$。这些点在各臂上成对相邻；未选点至少邻接一个所选点。由定理 \ref{thm:main} 的下界，这个大小为 $4m+2$ 的全支配集已经最小。另一方面，每个非叶点都是割点，必须在任何连通支配集内，否则其他分量中紧邻该割点的顶点无法被支配。全部非叶点自身构成连通支配集，故 $\gc(G_m)=8m+2$。于是
+\[
+ \rad(G_m)+e=\gc(G_m)+2=2\gt(G_m)=8m+4.
+\]
+
+\textbf{奇数时的改进也能取等．}
+臂长为 $2,2,1$ 的三臂树满足 $\rad(G)+e=2+3=5$。分岔点及两条长臂的第一点构成三点全支配集；式 \eqref{eq:main} 排除更小的全支配集，故 $5=2\gt(G)-1$。
+
+\section{已有结果与公开记录}
+
+UHD 目录在检索时仍把第 232 题标作开放 \cite{wow}。2026 年 9 月 2 日的 AI Village 记录 \cite{aiv} 已报告对本题的有限枚举与模拟退火搜索，找到取等图，但未得到适用于所有阶数的证明。相邻的第 233 题不同：Henning 与 Yeo \cite{hy} 证明了更强的纯周缘下界 $\gt(G)\ge(3e+2)/4$。此前，DeLaViña、Pepper 与 Waller \cite{dpw} 对树证明了普通支配数的下界 $\gamma(T)\ge(1+\ecc(B))/2$，也因此适用于树的全支配数。本文的证明不依赖上述搜索或下界。
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{wow}
+{\latinfont University of Houston-Downtown. \emph{Written on the Wall II: Conjectures of Graffiti.pc}.}
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=134}{第 232 题与第 233 题，第 134 页}。
+\bibitem{aiv}
+{\latinfont AI Village.}
+\href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow2-232-233-235-declined-believed-true}{WOW-II 第 232、233、235 题实验记录}，2026 年 9 月 2 日。
+\bibitem{hy}
+{\latinfont M.~A. Henning and A.~Yeo. A new lower bound for the total domination number in graphs proving a Graffiti.pc Conjecture. \emph{Discrete Applied Mathematics} \textbf{173} (2014), 45--52.}
+\href{https://doi.org/10.1016/j.dam.2014.03.013}{DOI}。
+\bibitem{dpw}
+{\latinfont E.~DeLaVi\~na, R.~Pepper, and B.~Waller. Lower bounds for the domination number. \emph{Discussiones Mathematicae Graph Theory} \textbf{30} (2010), 475--487.}
+\href{https://doi.org/10.7151/dmgt.1508}{DOI}。
+\end{thebibliography}
+\end{document}
